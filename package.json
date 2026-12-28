@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/manelcomiche/sketchynews#readme",
   "dependencies": {
-    "next": "^16.2.6",
+    "next": "^16.5.3",
     "openai": "^6.38.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
