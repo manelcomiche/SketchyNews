@@ -8,7 +8,7 @@ Transform any news headline into a striking AI-generated illustration powered by
 - **Per-user API key** — each user brings their own OpenAI key, stored securely in browser `localStorage`
 - **Privacy-first** — keys are sent over HTTPS and never logged or stored server-side
 - **Responsive dark UI** built with Next.js 15, React 19, and Tailwind CSS v4
-- **One-click PNG download** via a server-side proxy
+- **One-click PNG download**
 
 ## Getting Started
 

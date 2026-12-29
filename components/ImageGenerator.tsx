@@ -65,10 +65,7 @@ export default function ImageGenerator() {
   const handleDownload = () => {
     if (!imageUrl) return;
     const a = document.createElement("a");
-    // data URLs (base64) download directly; remote URLs go through the proxy
-    a.href = imageUrl.startsWith("data:")
-      ? imageUrl
-      : `/api/download?url=${encodeURIComponent(imageUrl)}`;
+    a.href = imageUrl;
     a.download = `sketchynews-${Date.now()}.png`;
     document.body.appendChild(a);
     a.click();
