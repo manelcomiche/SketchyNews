@@ -171,7 +171,6 @@ export default function ImageGenerator() {
       {imageUrl && (
         <div className="mt-8 space-y-3">
           <div className="rounded-2xl overflow-hidden border border-[#2e2e2e]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageUrl}
               alt={prompt}
