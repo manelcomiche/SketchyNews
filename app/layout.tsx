@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "SketchyNews — News into AI Art",
   description:
     "Transform any news headline into a striking AI-generated illustration using DALL-E 3.",
-  icons: { icon: "/assets/favicon.ico" },
+  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({
