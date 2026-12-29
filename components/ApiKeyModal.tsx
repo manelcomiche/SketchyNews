@@ -23,6 +23,9 @@ export default function ApiKeyModal({ isOpen, onClose, onSave }: ApiKeyModalProp
     }
   }, [isOpen]);
 
+  // Browsers only fire "storage" in other tabs; fire it here so ImageGenerator re-reads the key.
+  const notifyKeyChange = () => window.dispatchEvent(new Event("storage"));
+
   const handleSave = () => {
     const trimmed = value.trim();
     if (trimmed) {
@@ -30,6 +33,7 @@ export default function ApiKeyModal({ isOpen, onClose, onSave }: ApiKeyModalProp
     } else {
       localStorage.removeItem(API_KEY_STORAGE_KEY);
     }
+    notifyKeyChange();
     onSave(trimmed);
     onClose();
   };
@@ -37,6 +41,7 @@ export default function ApiKeyModal({ isOpen, onClose, onSave }: ApiKeyModalProp
   const handleClear = () => {
     localStorage.removeItem(API_KEY_STORAGE_KEY);
     setValue("");
+    notifyKeyChange();
     onSave("");
   };
 
