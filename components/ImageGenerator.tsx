@@ -51,8 +51,9 @@ export default function ImageGenerator() {
         body: JSON.stringify({ prompt: trimmed }),
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Failed to generate image.");
+      // A gateway timeout answers with a non-JSON body
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.url) throw new Error(data?.error ?? "Failed to generate image.");
       setImageUrl(data.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An unexpected error occurred.");
@@ -64,10 +65,7 @@ export default function ImageGenerator() {
   const handleDownload = () => {
     if (!imageUrl) return;
     const a = document.createElement("a");
-    // data URLs (base64) download directly; remote URLs go through the proxy
-    a.href = imageUrl.startsWith("data:")
-      ? imageUrl
-      : `/api/download?url=${encodeURIComponent(imageUrl)}`;
+    a.href = imageUrl;
     a.download = `sketchynews-${Date.now()}.png`;
     document.body.appendChild(a);
     a.click();
@@ -173,7 +171,6 @@ export default function ImageGenerator() {
       {imageUrl && (
         <div className="mt-8 space-y-3">
           <div className="rounded-2xl overflow-hidden border border-[#2e2e2e]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageUrl}
               alt={prompt}
